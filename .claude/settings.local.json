@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(docker exec *)",
+      "Bash(curl -s -v -X POST http://localhost:8080/api/v1/transactions -u demo:change_me_before_use -H \"Content-Type: application/json\" -d '{\"sourceAccountId\":\"11111111-1111-1111-1111-111111111111\",\"targetAccountId\":\"22222222-2222-2222-2222-222222222222\",\"amount\":\"250.00\",\"currency\":\"GBP\"}')",
+      "Bash(curl -s -X POST http://localhost:8080/api/v1/transactions -u demo:localdev123 -H \"Content-Type: application/json\" -d '{\"sourceAccountId\":\"11111111-1111-1111-1111-111111111111\",\"targetAccountId\":\"22222222-2222-2222-2222-222222222222\",\"amount\":\"250.00\",\"currency\":\"GBP\"}')",
+      "Bash(python -m json.tool)",
+      "Bash(curl -s http://localhost:8001/health)",
+      "Bash(curl -s -X POST http://localhost:8001/score -H \"Content-Type: application/json\" -d '{\"transaction_id\":\"22f024b1-12ce-4001-ad7f-840026b6a226\",\"source_account_id\":\"11111111-1111-1111-1111-111111111111\",\"target_account_id\":\"22222222-2222-2222-2222-222222222222\",\"amount\":\"250.00\",\"currency\":\"GBP\",\"initiated_at\":\"2026-05-24T20:38:24.707111541Z\",\"recent_transaction_count\":0}')",
+      "Bash(docker compose *)",
+      "Bash(timeout 8 /bin/bash -c \"until curl -sf http://localhost:8001/health > /dev/null; do sleep 1; done\")",
+      "Bash(timeout 20 /bin/bash -c \"until curl -sf http://localhost:8080/api/v1/health > /dev/null; do sleep 2; done\")",
+      "Bash(timeout 30 /bin/bash -c \"until curl -sf http://localhost:8080/api/v1/health > /dev/null; do sleep 2; done\")",
+      "Bash(echo \"exit: $?\")",
+      "Bash(curl -s http://localhost:8080/api/v1/health)",
+      "Bash(curl -s -X POST http://localhost:8080/api/v1/transactions -u demo:localdev123 -H \"Content-Type: application/json\" -d '{\"sourceAccountId\":\"11111111-1111-1111-1111-111111111111\",\"targetAccountId\":\"22222222-2222-2222-2222-222222222222\",\"amount\":\"9500.00\",\"currency\":\"GBP\"}')",
+      "Bash(timeout 10 /bin/bash -c \"until curl -sf http://localhost:8001/health > /dev/null; do sleep 1; done\")",
+      "Bash(timeout 25 /bin/bash -c \"until curl -sf http://localhost:8080/api/v1/health > /dev/null; do sleep 2; done\")",
+      "Bash(curl -s http://localhost:8080/api/v1/transactions/09772da8-f12b-4d27-9d09-d96071488139 -u demo:localdev123)"
+    ]
+  }
+}

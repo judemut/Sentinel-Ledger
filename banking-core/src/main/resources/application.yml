@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USER}
+    password: ${DATABASE_PASSWORD}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+fraud-scoring:
+  base-url: ${FRAUD_SCORING_URL:http://fraud-scoring-engine:8001}
+  threshold: 0.75
+  timeout-seconds: 3
+
+logging:
+  level:
+    com.sentinelledger: INFO
+    org.springframework.security: WARN

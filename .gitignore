@@ -1,0 +1,16 @@
+.env
+target/
+__pycache__/
+*.class
+.idea/
+.vscode/
+*.log
+*.pyc
+*.pyo
+*.iml
+.DS_Store
+.mvn/
+venv/
+.venv/
+dist/
+*.egg-info/
